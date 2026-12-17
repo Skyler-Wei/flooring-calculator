@@ -84,135 +84,6 @@
                     </div>
                 </div>
 
-                <!-- Floor Params -->
-                <div class="card" data-single-only>
-                    <div class="card-title" data-i18n="card_floor">Floor Tile Parameters (Required)</div>
-                    <div class="grid grid-cols-2 gap-x-2">
-                        <div class="field">
-                            <label data-i18n="floor_length">Tile Length (mm)</label>
-                            <input class="required-input" type="number" id="floor_length" value="1210" min="1">
-                        </div>
-                        <div class="field">
-                            <label data-i18n="floor_width">Tile Width (mm)</label>
-                            <input class="required-input" type="number" id="floor_width" value="183" min="1">
-                        </div>
-                        <div class="field">
-                            <label data-i18n="floor_thickness">Tile Thickness (mm)</label>
-                            <input class="required-input" type="number" id="floor_thickness" value="4" min="0.1" step="0.1">
-                        </div>
-                        <div class="field">
-                            <label data-i18n="floor_density">Density (g/cm³)</label>
-                            <input class="required-input" type="number" id="floor_density" value="1.95" min="0.01" step="0.01">
-                        </div>
-                        <div class="field">
-                            <label data-i18n="pad_thickness">Underlay Thickness (mm)</label>
-                            <input class="required-input" type="number" id="pad_thickness" value="0" min="0" step="0.1">
-                        </div>
-                        <div class="field">
-                            <label data-i18n="pieces_per_box">Pieces Per Box</label>
-                            <input class="required-input" type="number" id="pieces_per_box" value="10" min="1" step="1">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Box Params -->
-                <div class="card" data-single-only>
-                    <div class="card-title" data-i18n="card_box">Packaging (Box) Parameters</div>
-                    <div class="grid grid-cols-2 gap-x-2">
-                        <div class="field">
-                            <label data-i18n="box_length">Box Length (mm)</label>
-                            <input type="number" id="box_length" value="1214" min="1">
-                            <div class="hint" data-i18n="box_auto_hint">= tile size + 4mm</div>
-                        </div>
-                        <div class="field">
-                            <label data-i18n="box_width">Box Width (mm)</label>
-                            <input type="number" id="box_width" value="187" min="1">
-                            <div class="hint" data-i18n="box_auto_hint">= tile size + 4mm</div>
-                        </div>
-                        <div class="field">
-                            <label data-i18n="packing_allowance">Packing Allowance (mm)</label>
-                            <input type="number" id="packing_allowance" value="4" min="0">
-                        </div>
-                        <div class="field">
-                            <label data-i18n="box_height">Box Height (mm)</label>
-                            <input type="number" id="box_height" min="0.1" step="0.1" aria-live="polite">
-                            <div class="hint" data-i18n="box_height_hint">Calculated automatically; editable</div>
-                        </div>
-                    </div>
-                    <button class="btn-sm mt-1" onclick="resetBoxDefaults()" data-i18n="btn_reset_box">Reset to Default</button>
-                </div>
-
-                <!-- Pallet Params -->
-                <div class="card" data-single-only>
-                    <div class="card-title" data-i18n="card_pallet">Pallet Parameters</div>
-                    <div class="grid grid-cols-2 gap-x-2">
-                        <div class="field">
-                            <label data-i18n="pallet_length">Pallet Length (mm)</label>
-                            <input type="number" id="pallet_length" value="1220" min="1">
-                        </div>
-                        <div class="field">
-                            <label data-i18n="pallet_width">Pallet Width (mm)</label>
-                            <input type="number" id="pallet_width" value="985" min="1">
-                        </div>
-                        <div class="field">
-                            <label data-i18n="pallet_height">Pallet Height (mm)</label>
-                            <input type="number" id="pallet_height" value="160" min="1">
-                        </div>
-                        <div class="field">
-                            <label data-i18n="pallet_self_weight">Pallet Weight (kg)</label>
-                            <input type="number" id="pallet_self_weight" value="30" min="0" step="0.1">
-                        </div>
-                    </div>
-                    <div id="pallet_match_hint" class="hint-text" aria-live="polite"></div>
-                </div>
-
-                <div class="card" data-multi-only hidden>
-                    <div class="card-title" data-i18n="card_loaded_pallet_required">Pallet Parameters (Required)</div>
-                    <p class="hint-text" data-i18n="loaded_input_hint"></p>
-                    <div class="grid grid-cols-2 gap-x-2 mt-2">
-                        <div class="field"><label for="loaded_length" data-i18n="pallet_length"></label><input class="required-input" type="number" id="loaded_length" min="1" step="any"></div>
-                        <div class="field"><label for="loaded_width" data-i18n="pallet_width"></label><input class="required-input" type="number" id="loaded_width" min="1" step="any"></div>
-                        <div class="field"><label for="loaded_height" data-i18n="loaded_height"></label><input class="required-input" type="number" id="loaded_height" min="1" step="any"></div>
-                        <div class="field"><label for="loaded_weight" data-i18n="loaded_weight"></label><input class="required-input" type="number" id="loaded_weight" min="0.01" step="any"></div>
-                    </div>
-                    <button type="button" class="btn-primary mt-2" id="add_mix_spec" data-i18n="add_current_spec"></button>
-                    <p id="mixed_entry_message" class="hint-text" aria-live="polite"></p>
-                </div>
-
-                <div class="card" id="multi_mix_card" data-multi-only hidden>
-                    <div class="card-title" data-i18n="mixed_list_title">Mixed-size Pallet List (Required)</div>
-                    <p class="hint-text" data-i18n="mixed_list_hint">Set one size above, calculate it, then add that pallet specification to this list.</p>
-                    <div class="overflow-x-auto mt-2">
-                        <table class="mix-table">
-                            <thead><tr><th data-i18n="loaded_dimensions"></th><th data-i18n="loaded_weight"></th><th data-i18n="mixed_quantity">Qty</th><th></th></tr></thead>
-                            <tbody id="mixed_specs_body"></tbody>
-                        </table>
-                    </div>
-                    <p id="mixed_empty" class="hint-text" data-i18n="mixed_empty">No pallet sizes added.</p>
-                </div>
-
-                <div class="card">
-                    <div class="card-title" data-i18n="card_layout">Pallet Arrangement</div>
-                    <div class="field">
-                        <select id="layout_mode" data-i18n-aria-label="card_layout">
-                            <option value="auto" data-i18n="mode_auto">Compare All</option>
-                            <option value="H" data-i18n="mode_H">Long Edge Along Container Length</option>
-                            <option value="V" data-i18n="mode_V">Long Edge Along Container Width</option>
-                            <option value="mixed" data-i18n="mode_mixed">Allow Mixed / Staggered</option>
-                        </select>
-                    </div>
-                    <div class="card-title" data-single-only data-i18n="box_layout">Box Arrangement</div>
-                    <div class="field" data-single-only>
-                        <select id="box_layout_mode" data-i18n-aria-label="box_layout">
-                            <option value="auto" data-i18n="mode_auto">Compare All Arrangements</option>
-                            <option value="H" data-i18n="box_mode_H">Box Length Along Pallet Length</option>
-                            <option value="V" data-i18n="box_mode_V">Box Length Along Pallet Width</option>
-                            <option value="mixed" data-i18n="box_mode_mixed">Allow Mixed Orientations Within a Layer</option>
-                            <option value="cross" data-i18n="box_mode_cross">Cross-stack Alternate Layers 90°</option>
-                        </select>
-                    </div>
-                </div>
-
                 <!-- Limits -->
                 <div class="card">
                     <div class="card-title" data-i18n="card_limits">Constraints</div>
@@ -261,6 +132,160 @@
                         <p class="hint-text" data-multi-only hidden data-i18n="loaded_limit_hint"></p>
                     </div>
                 </div>
+
+                <!-- Floor Params -->
+                <div class="card" data-single-only>
+                    <div class="card-title" data-i18n="card_floor">Floor Tile Parameters (Required)</div>
+                    <div class="field">
+                        <label for="floor_type" data-i18n="floor_type">Floor Type</label>
+                        <select id="floor_type" class="required-input">
+                            <option value="rectangle" data-i18n="floor_rectangle">Non-chevron (rectangle)</option>
+                            <option value="chevron" data-i18n="floor_chevron">Chevron (45° parallelogram)</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-x-2">
+                        <div class="field">
+                            <label data-i18n="floor_length">Tile Length (mm)</label>
+                            <input class="required-input" type="number" id="floor_length" value="1220" min="1">
+                        </div>
+                        <div class="field">
+                            <label data-i18n="floor_width">Tile Width (mm)</label>
+                            <input class="required-input" type="number" id="floor_width" value="180" min="1">
+                        </div>
+                        <div class="field">
+                            <label data-i18n="floor_thickness">Tile Thickness (mm)</label>
+                            <input class="required-input" type="number" id="floor_thickness" value="4" min="0.1" step="0.1">
+                        </div>
+                        <div class="field">
+                            <label data-i18n="floor_density">Density (g/cm³)</label>
+                            <input class="required-input" type="number" id="floor_density" value="2.05" min="0.01" step="0.01">
+                        </div>
+                        <div class="field">
+                            <label data-i18n="pad_thickness">Underlay Thickness (mm)</label>
+                            <input class="required-input" type="number" id="pad_thickness" value="0" min="0" step="0.1">
+                        </div>
+                        <div class="field">
+                            <label data-i18n="pieces_per_box">Pieces Per Box</label>
+                            <input class="required-input" type="number" id="pieces_per_box" value="10" min="1" step="1">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Box Params -->
+                <div class="card" data-single-only>
+                    <div class="card-title" data-i18n="card_box">Packaging (Box) Parameters</div>
+                    <div class="grid grid-cols-2 gap-x-2">
+                        <div class="field">
+                            <label data-i18n="box_length">Box Length (mm)</label>
+                            <input type="number" id="box_length" value="1238" min="1" step="0.1">
+                            <div class="hint" id="box_length_rule"></div>
+                        </div>
+                        <div class="field">
+                            <label data-i18n="box_width">Box Width (mm)</label>
+                            <input type="number" id="box_width" value="193" min="1" step="0.1">
+                            <div class="hint" id="box_width_rule"></div>
+                        </div>
+                        <div class="field">
+                            <label data-i18n="box_length_allowance">Length Allowance (mm)</label>
+                            <input type="number" id="box_length_allowance" value="18" min="0" step="0.1">
+                        </div>
+                        <div class="field">
+                            <label data-i18n="box_width_allowance">Width Allowance (mm)</label>
+                            <input type="number" id="box_width_allowance" value="13" min="0" step="0.1">
+                        </div>
+                        <div class="field">
+                            <label data-i18n="packing_allowance">Packing Allowance (mm)</label>
+                            <input type="number" id="packing_allowance" value="3" min="0" step="0.1">
+                        </div>
+                        <div class="field">
+                            <label data-i18n="box_height">Box Height (mm)</label>
+                            <input type="number" id="box_height" min="0.1" step="0.1" aria-live="polite">
+                            <div class="hint" data-i18n="box_height_hint">Calculated automatically; editable</div>
+                        </div>
+                    </div>
+                    <button class="btn-sm mt-1" onclick="resetBoxDefaults()" data-i18n="btn_reset_box">Reset to Default</button>
+                    <p class="hint-text" id="box_chevron_note" data-i18n="box_chevron_note" hidden>Provisional chevron rule; verify against actual cartons.</p>
+                </div>
+
+                <!-- Pallet Params -->
+                <div class="card" data-single-only>
+                    <div class="card-title" data-i18n="card_pallet">Pallet Parameters</div>
+                    <div class="field">
+                        <label for="customer_pallet" data-i18n="customer_pallet">Customer / Pallet</label>
+                        <select id="customer_pallet"></select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-x-2">
+                        <div class="field">
+                            <label data-i18n="pallet_length">Pallet Length (mm)</label>
+                            <input type="number" id="pallet_length" value="1220" min="1">
+                        </div>
+                        <div class="field">
+                            <label data-i18n="pallet_width">Pallet Width (mm)</label>
+                            <input type="number" id="pallet_width" value="985" min="1">
+                        </div>
+                        <div class="field">
+                            <label data-i18n="pallet_height">Pallet Height (mm)</label>
+                            <input type="number" id="pallet_height" value="160" min="1">
+                        </div>
+                        <div class="field">
+                            <label data-i18n="pallet_self_weight">Pallet Weight (kg)</label>
+                            <input type="number" id="pallet_self_weight" value="30" min="0" step="0.1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-multi-only hidden>
+                    <div class="card-title" data-i18n="card_loaded_pallet_required">Pallet Parameters (Required)</div>
+                    <div class="field">
+                        <label for="loaded_customer_pallet" data-i18n="customer_pallet">Customer / Pallet</label>
+                        <select id="loaded_customer_pallet"></select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-x-2 mt-2">
+                        <div class="field"><label for="loaded_length" data-i18n="pallet_length"></label><input class="required-input" type="number" id="loaded_length" min="1" step="any"></div>
+                        <div class="field"><label for="loaded_width" data-i18n="pallet_width"></label><input class="required-input" type="number" id="loaded_width" min="1" step="any"></div>
+                        <div class="field"><label for="loaded_height" data-i18n="loaded_height"></label><input class="required-input" type="number" id="loaded_height" min="1" step="any"></div>
+                        <div class="field"><label for="loaded_weight" data-i18n="loaded_weight"></label><input class="required-input" type="number" id="loaded_weight" min="0.01" step="any"></div>
+                    </div>
+                    <button type="button" class="btn-primary mt-2" id="add_mix_spec" data-i18n="add_current_spec"></button>
+                    <p id="mixed_entry_message" class="hint-text" aria-live="polite"></p>
+                </div>
+
+                <div class="card" id="multi_mix_card" data-multi-only hidden>
+                    <div class="card-title" data-i18n="mixed_list_title">Mixed-size Pallet List (Required)</div>
+                    <p class="hint-text" data-i18n="mixed_list_hint">Set one size above, calculate it, then add that pallet specification to this list.</p>
+                    <div class="overflow-x-auto mt-2">
+                        <table class="mix-table">
+                            <thead><tr><th data-i18n="loaded_dimensions"></th><th data-i18n="loaded_weight"></th><th data-i18n="mixed_quantity">Qty</th><th></th></tr></thead>
+                            <tbody id="mixed_specs_body"></tbody>
+                        </table>
+                    </div>
+                    <p id="mixed_empty" class="hint-text" data-i18n="mixed_empty">No pallet sizes added.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title" data-i18n="card_layout">Pallet Arrangement</div>
+                    <div class="field">
+                        <select id="layout_mode" data-i18n-aria-label="card_layout">
+                            <option value="auto" data-i18n="mode_auto">Compare All</option>
+                            <option value="H" data-i18n="mode_H">Long Edge Along Container Length</option>
+                            <option value="V" data-i18n="mode_V">Long Edge Along Container Width</option>
+                            <option value="mixed" data-i18n="mode_mixed">Allow Mixed / Staggered</option>
+                            <option value="tight" data-i18n="mode_tight">Tight Structure</option>
+                            <option value="interlock" data-i18n="mode_interlock">Interlocked Stow</option>
+                        </select>
+                    </div>
+                    <div class="card-title" data-single-only data-i18n="box_layout">Box Arrangement</div>
+                    <div class="field" data-single-only>
+                        <select id="box_layout_mode" data-i18n-aria-label="box_layout">
+                            <option value="auto" data-i18n="mode_auto">Compare All Arrangements</option>
+                            <option value="H" data-i18n="box_mode_H">Box Length Along Pallet Length</option>
+                            <option value="V" data-i18n="box_mode_V">Box Length Along Pallet Width</option>
+                            <option value="mixed" data-i18n="box_mode_mixed">Allow Mixed Orientations Within a Layer</option>
+                            <option value="cross" data-i18n="box_mode_cross">Cross-stack Alternate Layers 90°</option>
+                        </select>
+                    </div>
+                </div>
+
 
             </div>
 
@@ -315,6 +340,10 @@
                             <button class="btn-sm" onclick="resetContainerCamera()" data-i18n="btn_reset_view">Reset View</button>
                         </div>
                         <div id="container_viewer" style="height: 400px;"></div>
+                        <details id="interlock_details" hidden style="padding:0.5rem 1rem">
+                            <summary data-i18n="interlock_details" style="cursor:pointer;font-size:0.8rem">Stowage analysis</summary>
+                            <div id="interlock_content"></div>
+                        </details>
                     </div>
                 </div>
             </div>

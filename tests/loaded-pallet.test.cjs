@@ -101,11 +101,45 @@ const variants = [
     { ...pallet, length: 1100, width: 900, height: 1000, weight: 800, quantity: 5 },
     { ...pallet, length: 800, width: 600, height: 1600, weight: 300, quantity: 7 },
 ];
-for (const mode of ['auto', 'H', 'V', 'mixed']) {
+for (const mode of ['auto', 'H', 'V', 'mixed', 'tight']) {
     const result = calculate(variants, container, limits, mode);
     checkLayout(result, container, limits.containerWeightLimit);
     if (mode === 'H' || mode === 'V') assert.ok(result.containerTotal.floorLayout.placements.every(p => p.orientation === mode));
+    if (mode === 'tight') {
+        assert.ok(result.containerTotal.tightStructure);
+        assert.ok(result.containerTotal.tightStructure.largestConnected <= result.containerTotal.floorPallets);
+    }
 }
+
+// Greedy sorting used to load only 8 here, and the result changed when the same
+// four specifications were entered in a different order. The bounded order
+// search now finds the area-proven maximum of 9 in either input order.
+const orderTrapSpecs = [
+    { length: 600, width: 1200, height: 1300, weight: 100, quantity: 3 },
+    { length: 1800, width: 1200, height: 1300, weight: 100, quantity: 3 },
+    { length: 1400, width: 600, height: 1300, weight: 100, quantity: 3 },
+    { length: 1600, width: 800, height: 1300, weight: 100, quantity: 3 },
+];
+const orderTrapContainer = { length: 4000, width: 2400, height: 2400 };
+const orderTrap = calculate(orderTrapSpecs, orderTrapContainer, limits);
+const reorderedTrap = calculate([
+    orderTrapSpecs[2], orderTrapSpecs[0], orderTrapSpecs[3], orderTrapSpecs[1],
+], orderTrapContainer, limits);
+checkLayout(orderTrap, orderTrapContainer, limits.containerWeightLimit);
+checkLayout(reorderedTrap, orderTrapContainer, limits.containerWeightLimit);
+assert.equal(orderTrap.containerTotal.actualPallets, 9);
+assert.equal(reorderedTrap.containerTotal.actualPallets, 9);
+
+const closedBlock = calculate([
+    { length: 1000, width: 1000, height: 1300, weight: 500, quantity: 6 },
+], { length: 3000, width: 2000, height: 2400 }, limits, 'tight');
+checkLayout(closedBlock, { length: 3000, width: 2000, height: 2400 }, limits.containerWeightLimit);
+assert.equal(closedBlock.containerTotal.actualPallets, 6);
+assert.equal(closedBlock.containerTotal.tightStructure.largestConnected, 6);
+assert.equal(closedBlock.containerTotal.tightStructure.isolated, 0);
+assert.equal(closedBlock.containerTotal.tightStructure.internalVoidRate, 0);
+assert.equal(closedBlock.containerTotal.tightStructure.rearFlatness, 0);
+assert.equal(closedBlock.containerTotal.tightStructure.closedAcrossWidth, true);
 
 // Existing single-pallet calculation still counts cartons and flooring area.
 const singleInput = {
@@ -120,4 +154,7 @@ const single = context.calculateAll(singleInput, false);
 assert.equal(single.valid, true);
 assert.equal(single.containerTotal.totalBoxes, 1485);
 assert.ok(Math.abs(single.containerTotal.totalArea - 3288.2355) < 1e-7);
+const tightSingle = context.calculateAll({ ...singleInput, layoutMode: 'tight' }, false);
+assert.equal(tightSingle.valid, true);
+assert.ok(tightSingle.containerTotal.tightStructure);
 console.log('Loaded-pallet validation, weight totals, stacking, geometry, orientations and single-size regression passed.');

@@ -293,16 +293,17 @@ function renderContainer3D(result) {
             maxExtentX = Math.max(maxExtentX, p.x + p.l);
             maxExtentZ = Math.max(maxExtentZ, p.y + p.w);
         }
-        const containerOffsetX = (effL - maxExtentX) / 2;
-        const containerOffsetZ = (effW - maxExtentZ) / 2;
+        const containerOffsetX = ct.interlock ? 0 : (effL - maxExtentX) / 2;
+        const containerOffsetZ = ct.interlock ? 0 : (effW - maxExtentZ) / 2;
 
         for (let stack = 0; stack < ct.verticalLayers; stack++) {
             const yBase = stack * palletTotalH;
 
             for (const p of placements) {
+                if (ct.interlock && stack >= p.stackCount) continue;
                 // 检查是否超过实际托盘数
                 const palletIndex = stack * placements.length + placements.indexOf(p);
-                if (palletIndex >= ct.actualPallets) break;
+                if (!ct.interlock && palletIndex >= ct.actualPallets) break;
 
                 const color = p.orientation === 'H' ? COLOR_H : COLOR_V;
                 const mat = new THREE.MeshStandardMaterial({
